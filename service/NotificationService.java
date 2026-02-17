@@ -1,10 +1,15 @@
 package service;
 
-import provider.ConsoleProvider;
+import provider.Provider;
 
 public class NotificationService {
+  private final Provider provider;
+
+  public NotificationService(Provider provider) {
+    this.provider = provider;
+  }
+
   public void notify(String message) {
-    var consoleProvider = new ConsoleProvider();
-    consoleProvider.logNotification(message);
+    provider.send(message);
   }
 }
